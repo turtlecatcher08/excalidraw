@@ -1,0 +1,13 @@
+# Build from the Excalidraw repo clone. First run:
+#   git clone https://github.com/excalidraw/excalidraw.git excalidraw-src
+# then from this directory: docker compose up -d --build
+# Uses local Dockerfile (Node 20) for compatibility with current deps.
+services:
+  excalidraw:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: excalidraw
+    ports:
+      - "3001:80"
+    restart: unless-stopped

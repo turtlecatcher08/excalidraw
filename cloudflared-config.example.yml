@@ -1,0 +1,15 @@
+# Example Cloudflare Tunnel config for Excalidraw.
+# Copy to ~/.cloudflared/config.yml and set:
+#   - tunnel: your tunnel ID (from: cloudflared tunnel create excalidraw)
+#   - credentials-file: path to the .json file in ~/.cloudflared/
+#   - hostname: your subdomain (e.g. draw.yourdomain.com)
+#
+# Then run: cloudflared tunnel run excalidraw
+
+tunnel: <tunnel-id-from-create>
+credentials-file: /home/YOUR_USERNAME/.cloudflared/<tunnel-id>.json
+
+ingress:
+  - hostname: draw.yourdomain.com
+    service: http://localhost:3001
+  - service: http_status:404
